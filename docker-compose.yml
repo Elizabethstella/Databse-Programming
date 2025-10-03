@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - DATABASE_URL=postgresql://iot_user:iot_password@db:2106/iot_dashboard
+      - SECRET_KEY=your-production-secret-key-change-this
+      - FLASK_ENV=production
+    depends_on:
+      - db
+    volumes:
+      - ./instance:/app/instance
+    restart: unless-stopped
+
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=iot_dashboard
+      - POSTGRES_USER=iot_user
+      - POSTGRES_PASSWORD=iot_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

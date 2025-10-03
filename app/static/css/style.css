@@ -1,0 +1,281 @@
+:root {
+    --primary-color: #cdb4db;       /* pastel lavender */
+    --primary-dark: #9d7ebf;        /* slightly deeper lavender */
+    --primary-light: #f5e6fa;       /* very light lilac */
+    --secondary-color: #a2d2ff;     /* pastel aqua */
+    --accent-color: #ffc8dd;        /* soft baby pink */
+    --background: #fafafa;          /* light neutral background */
+    --surface: #ffffff;             /* card/section surface */
+    --text-primary: #2b2d42;        /* dark neutral text */
+    --text-secondary: #6c757d;      /* medium gray */
+    --success: #b5ead7;             /* pastel mint green */
+    --warning: #ffdac1;             /* muted pastel orange */
+    --error: #ffb3c6;               /* soft pink-red */
+    --info: #bde0fe;                /* pastel blue */
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+.dashboard-container {
+    background: var(--surface);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    margin: 20px;
+    min-height: calc(100vh - 40px);
+    overflow: hidden;
+}
+
+.navbar-custom {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-bottom: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: white !important;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: white !important;
+    transform: translateY(-2px);
+}
+
+.sidebar {
+    background: linear-gradient(180deg, var(--surface) 0%, #f8f9fa 100%);
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
+    height: 100%;
+    padding: 0;
+}
+
+.sidebar-sticky {
+    position: sticky;
+    top: 0;
+    padding-top: 20px;
+}
+
+.sidebar .nav-link {
+    color: var(--text-primary) !important;
+    padding: 12px 20px;
+    margin: 4px 10px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.sidebar .nav-link:hover {
+    background: var(--primary-light);
+    color: var(--primary-color) !important;
+    transform: translateX(5px);
+}
+
+.sidebar .nav-link.active {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(236, 64, 122, 0.3);
+}
+
+.card-modern {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.card-modern:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.card-header-modern {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    padding: 20px;
+    font-weight: 600;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 25px;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+}
+
+.sensor-card {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sensor-card.online {
+    border-left: 4px solid var(--success);
+}
+
+.sensor-card.offline {
+    border-left: 4px solid var(--error);
+}
+
+.sensor-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.sensor-unit {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+.alert-card {
+    border-left: 4px solid var(--error);
+}
+
+.alert-card.medium {
+    border-left-color: var(--warning);
+}
+
+.alert-card.low {
+    border-left-color: var(--info);
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+.btn-modern {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border: none;
+    border-radius: 25px;
+    padding: 12px 30px;
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    color: white;
+}
+
+.login-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-card {
+    background: var(--surface);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.badge-modern {
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-weight: 600;
+}
+
+.progress-modern {
+    height: 8px;
+    border-radius: 10px;
+    background: #e9ecef;
+}
+
+.progress-bar-modern {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 10px;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.pulse {
+    animation: pulse 0.6s ease-in-out;
+}
+
+.table-modern {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table-modern th {
+    background: var(--primary-light);
+    color: var(--primary-color);
+    font-weight: 600;
+    border: none;
+    padding: 15px;
+}
+
+.table-modern td {
+    padding: 15px;
+    border-color: #f0f0f0;
+    vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        margin: 10px;
+        border-radius: 12px;
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+    }
+    
+    .sidebar {
+        position: fixed;
+        z-index: 1000;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        width: 280px;
+    }
+    
+    .sidebar.show {
+        transform: translateX(0);
+    }
+}

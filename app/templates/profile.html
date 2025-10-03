@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - IoT System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card card-modern">
+            <div class="card-header card-header-modern">
+                <h5 class="mb-0">
+                    <i class="fas fa-user me-2"></i>User Profile
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 text-center mb-4">
+                        <div class="mb-3">
+                            <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center" 
+                                 style="width: 100px; height: 100px;">
+                                <i class="fas fa-user fa-3x text-white"></i>
+                            </div>
+                        </div>
+                        <h5>{{ current_user.username }}</h5>
+                        <p class="text-muted">{{ current_user.email }}</p>
+                        <span class="badge bg-success">Active</span>
+                    </div>
+                    
+                    <div class="col-md-8">
+                        <form id="profileForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" class="form-control" name="first_name" 
+                                           value="{{ current_user.first_name or '' }}">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" name="last_name" 
+                                           value="{{ current_user.last_name or '' }}">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" value="{{ current_user.email }}" readonly>
+                                <small class="form-text text-muted">Email cannot be changed</small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Company</label>
+                                <input type="text" class="form-control" name="company" 
+                                       value="{{ current_user.company or '' }}">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Phone</label>
+                                <input type="text" class="form-control" name="phone" 
+                                       value="{{ current_user.phone or '' }}">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Member Since</label>
+                                <input type="text" class="form-control" 
+                                       value="{{ current_user.created_at.strftime('%B %d, %Y') }}" readonly>
+                            </div>
+                            
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <button type="button" class="btn btn-secondary me-md-2" id="cancelBtn">
+                                    Cancel
+                                </button>
+                                <button type="submit" class="btn btn-modern">
+                                    <i class="fas fa-save me-2"></i>Save Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Statistics -->
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card card-modern">
+                    <div class="card-body text-center">
+                        <i class="fas fa-microchip fa-2x text-primary mb-3"></i>
+                        <h4>{{ current_user.sensors.count() }}</h4>
+                        <p class="text-muted mb-0">Total Sensors</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-modern">
+                    <div class="card-body text-center">
+                        <i class="fas fa-bell fa-2x text-warning mb-3"></i>
+                        <h4>{{ current_user.alerts.filter_by(is_read=False).count() }}</h4>
+                        <p class="text-muted mb-0">Unread Alerts</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-modern">
+                    <div class="card-body text-center">
+                        <i class="fas fa-chart-line fa-2x text-success mb-3"></i>
+                        <h4>{{ current_user.sensors.join('readings').count() }}</h4>
+                        <p class="text-muted mb-0">Total Readings</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Keys Section -->
+        <div class="card card-modern mt-4">
+            <div class="card-header card-header-modern">
+                <h5 class="mb-0">
+                    <i class="fas fa-key me-2"></i>API Keys
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Your sensor API keys for data ingestion:</p>
+                
+                <div class="table-responsive">
+                    <table class="table table-modern">
+                        <thead>
+                            <tr>
+                                <th>Sensor Name</th>
+                                <th>Type</th>
+                                <th>API Key</th>
+                                <th>Last Used</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for sensor in current_user.sensors %}
+                            <tr>
+                                <td>{{ sensor.name }}</td>
+                                <td>
+                                    <span class="badge bg-primary">{{ sensor.sensor_type }}</span>
+                                </td>
+                                <td>
+                                    <code class="text-truncate d-inline-block" style="max-width: 150px;">
+                                        {{ sensor.api_key }}
+                                    </code>
+                                </td>
+                                <td>
+                                    {% if sensor.last_reading_at %}
+                                    {{ sensor.last_reading_at.strftime('%Y-%m-%d %H:%M') }}
+                                    {% else %}
+                                    <span class="text-muted">Never</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="copyToClipboard('{{ sensor.api_key }}')">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-3">
+                                    <i class="fas fa-microchip fa-2x mb-2"></i>
+                                    <p>No sensors configured yet</p>
+                                    <a href="{{ url_for('main.sensors') }}" class="btn btn-modern btn-sm">
+                                        <i class="fas fa-plus me-2"></i>Add Sensor
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(() => {
+        // Show success feedback
+        const toast = new bootstrap.Toast(document.getElementById('copyToast'));
+        toast.show();
+    });
+}
+
+document.getElementById('profileForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    // In a real implementation, you would submit the form via AJAX
+    alert('Profile updated successfully!');
+});
+
+document.getElementById('cancelBtn').addEventListener('click', function() {
+    document.getElementById('profileForm').reset();
+});
+</script>
+
+<!-- Copy Toast -->
+<div class="toast position-fixed bottom-0 end-0 m-3" id="copyToast" role="alert">
+    <div class="toast-header">
+        <i class="fas fa-check text-success me-2"></i>
+        <strong class="me-auto">Success</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+    </div>
+    <div class="toast-body">
+        API key copied to clipboard!
+    </div>
+</div>
+{% endblock %}

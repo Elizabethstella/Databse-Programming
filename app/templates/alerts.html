@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Alerts - IoT System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <h1 class="h3 mb-0">Alerts & Notifications</h1>
+            <div>
+                <button class="btn btn-modern me-2" id="markAllReadBtn">
+                    <i class="fas fa-check-double me-2"></i>Mark All Read
+                </button>
+                <button class="btn btn-outline-secondary" id="refreshAlertsBtn">
+                    <i class="fas fa-sync-alt me-2"></i>Refresh
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card card-modern">
+            <div class="card-header card-header-modern d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-bell me-2"></i>Recent Alerts
+                </h5>
+                <div class="btn-group">
+                    <button class="btn btn-sm btn-outline-light active" data-filter="all">All</button>
+                    <button class="btn btn-sm btn-outline-light" data-filter="unread">Unread</button>
+                    <button class="btn btn-sm btn-outline-light" data-filter="critical">Critical</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-modern">
+                        <thead>
+                            <tr>
+                                <th>Sensor</th>
+                                <th>Message</th>
+                                <th>Severity</th>
+                                <th>Value</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="alertsTable">
+                            <!-- Alerts will be loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="alertsEmptyState" class="text-center py-5 d-none">
+                    <i class="fas fa-bell-slash fa-3x text-muted mb-3"></i>
+                    <h5 class="text-muted">No alerts found</h5>
+                    <p class="text-muted">You're all caught up! No alerts to display.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Alert Details Modal -->
+<div class="modal fade" id="alertDetailsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header card-header-modern">
+                <h5 class="modal-title">Alert Details</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="alertDetailsContent">
+                <!-- Alert details will be loaded here -->
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='../static/js/alerts.js') }}"></script>
+{% endblock %}
