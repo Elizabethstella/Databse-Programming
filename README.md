@@ -2,7 +2,7 @@
 
 A comprehensive full-stack IoT data monitoring dashboard built with Flask, SQLAlchemy, and WebSockets. Designed for database programming courses with proper normalization, security, and modern UI.
 
-## 🚀 Features
+##  Features
 
 - **Real-time Data Monitoring**: Live sensor data updates via WebSocket
 - **Sensor Management**: Add, edit, and manage IoT sensors with API keys
@@ -13,7 +13,7 @@ A comprehensive full-stack IoT data monitoring dashboard built with Flask, SQLAl
 - **RESTful API**: Complete API for sensor data ingestion
 - **Database Optimization**: Proper indexing and time-series data handling
 
-## 🛠 Tech Stack
+##  Tech Stack
 
 ### Backend
 - **Flask** - Web framework
@@ -32,7 +32,7 @@ A comprehensive full-stack IoT data monitoring dashboard built with Flask, SQLAl
 - **PostgreSQL** (Production) - Robust relational database
 - **SQLite** (Development) - Lightweight development database
 
-## 📦 Installation
+##  Installation
 
 ### Quick Start with Docker
 ```bash
